@@ -1,8 +1,8 @@
 ﻿namespace Main;
 
-class Main
+class Program
 {
-    static public Main(string[] args) {
+    static void Main() {
         
     }
 }
