@@ -1,15 +1,13 @@
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Text;
 
 namespace Main;
 class Tokenizer()
 {
     
-    static public MyLinkedList StringToTokens(string expression)
+    static public MyList<string> StringToTokens(string expression)
     {
         expression = expression.Replace(" ", "");
-        MyLinkedList tokens = new ();
+        MyList<string> tokens = new ();
         StringBuilder tempString = new ();
         Dictionary<char, bool> numbers = [];
 
@@ -18,7 +16,7 @@ class Tokenizer()
             numbers.Add((char)(i + '0'), false);
         }
         
-        char[] arrayOperands = ['+', '-', '*', '/'];
+        char[] arrayOperands = ['+', '-', '*', '/', '^', '(', ')'];
         Dictionary<char, bool> operands = [];
         foreach (char i in arrayOperands)
         {
@@ -27,21 +25,31 @@ class Tokenizer()
         foreach (char i in expression)
         {
             
-            if (numbers.ContainsKey(i))
+            if (char.IsLetterOrDigit(i))
             {
                 tempString.Append(i);
                 continue;
             }
-            if (operands.ContainsKey(i))
+            else if (operands.ContainsKey(i))
+            {   
+                if (tempString.Length > 0)
+                {
+                    tokens.Add(tempString.ToString());
+                }
+                tokens.Add(i.ToString());
+                tempString.Clear();
+                continue;
+            }
+            else if (i == ',')
             {
-                tokens.AddLast(tempString.ToString());
-                tokens.AddLast(i.ToString());
+                tokens.Add(tempString.ToString());
                 tempString.Clear();
             }
+
         }
         if (tempString.Length != 0)
         {
-            tokens.AddLast(tempString.ToString());
+            tokens.Add(tempString.ToString());
             tempString.Clear();
         }
 
